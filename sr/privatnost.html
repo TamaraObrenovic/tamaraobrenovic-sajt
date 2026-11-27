@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="sr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaštita podataka · Tamara Obrenović</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, quiet, personal; an elegant practice in central Prague
+   IDEA a lamp-lit room on Senovážné náměstí: deep carpet blue, oat linen, one red cushion
+   PICTURE Tamara's portrait large beside the headline, then the room itself in a full-width band
+   COLOUR her logo: gold #d4a25a + charcoal #2e3138; room ink-blue #1f2a3f fields, oat, linen white
+   TYPE Newsreader (editorial serif) + Instrument Sans
+   LAYOUT laptop: portrait column 5/12, text 7/12; phone: title, portrait, actions */
+:root{color-scheme:light;--bg:#fffdfa;--ink:#2e3138;--soft:#6b6a6e;--oat:#f3ece0;--deep:#f6efe3;--deepink:#2e3138;--red:light-dark(#9a6a2c,#dcae6a);--gold:#d4a25a;--line:#e8dcc6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px)}
+h2{font-size:clamp(32px,3.8vw,48px)}
+h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px max(5vw,18px)}
+.brand{font-family:Newsreader,Georgia,serif;font-size:22px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.lang{font-size:14px;display:flex;gap:6px}
+.lang a,.lang b{padding:4px 8px;border-radius:99px;text-decoration:none}
+.lang b{background:var(--deep);color:var(--deepink);font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--gold);color:#1f2a3f;text-decoration:none;font-weight:500;border:0;font:inherit;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.portrait{border-radius:200px 200px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--oat)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.slogan{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance;font-size:clamp(40px,5.6vw,68px);max-width:none}
+h1.eye{font-family:inherit;font-weight:400;letter-spacing:0;line-height:1.4}
+.hero .lead{font-size:21px;margin:22px 0 10px}
+.sub{color:var(--soft);margin-bottom:30px}
+.eye{font-size:15px;color:var(--red);margin-bottom:16px}
+.logo{text-align:center;padding:20px 18px 0}
+.logo img{display:inline-block;width:220px;height:auto;mix-blend-mode:multiply}
+
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.facts span{white-space:nowrap}
+.room{background:var(--deep);color:var(--deepink)}
+.room .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,4fr);gap:clamp(16px,2.4vw,32px);align-items:end}
+.room figure{margin:0;border-radius:16px;overflow:hidden}
+.room figure img{width:100%;height:100%;object-fit:cover}
+.room .r1{aspect-ratio:3/4}
+.room .r2{aspect-ratio:4/5}
+.room p{color:var(--soft)}
+.room address{font-style:normal;margin-top:18px;font-size:15px;color:var(--soft)}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);margin-bottom:44px;align-items:end}
+.sec-head p{color:var(--soft);margin:0}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.offer{background:var(--oat);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column}
+.offer .tag{font-size:14px;color:var(--soft);margin-bottom:10px}
+.price{font-family:Newsreader,Georgia,serif;font-size:40px;margin:18px 0 2px;white-space:nowrap}
+.dur{font-size:15px;color:var(--soft);margin-bottom:18px}
+.offer p{font-size:16px}
+.offer .btn{margin-top:auto;align-self:flex-start}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+.way .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.incl{list-style:none;padding:0;margin:26px 0 0}
+.incl li{padding:12px 0;border-top:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:Newsreader,Georgia,serif;font-size:34px;line-height:1;color:var(--red)}
+.steps b{font-weight:600}
+.about{background:var(--oat)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px)}
+.about blockquote{font-family:Newsreader,Georgia,serif;font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin:0 0 28px;max-width:28ch}
+.cv{list-style:none;padding:0;margin:0}
+.cv li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.cv li span{display:block;color:var(--soft);font-size:14px}
+.soon .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+.card .tag{font-size:14px;color:var(--red);margin-bottom:10px}
+.contact{background:var(--deep);color:var(--deepink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.contact p,.contact address{color:var(--soft);font-style:normal}
+form{display:grid;gap:14px}
+label{font-size:14px;display:grid;gap:6px;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ok{display:none;padding:14px;border-radius:10px;background:var(--bg)}
+.soft{margin:0 0 28px;border-radius:24px;overflow:hidden;-webkit-mask-image:radial-gradient(130% 110% at 50% 40%,#000 62%,transparent 100%);mask-image:radial-gradient(130% 110% at 50% 40%,#000 62%,transparent 100%)}
+.soft img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.cphoto{width:150px;height:150px;border-radius:50%;overflow:hidden;margin-bottom:24px;outline:2px solid var(--gold);outline-offset:6px}
+.cphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+footer{padding:28px max(5vw,18px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.way .wrap,.about .wrap,.contact .wrap,.sec-head{grid-template-columns:minmax(0,1fr)}.offers{grid-template-columns:minmax(0,1fr)}.room .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.room .txt{grid-column:1/-1}.links{display:none}}
+@media(max-width:600px){.hero .wrap{gap:24px}.portrait{max-width:360px;border-radius:160px 160px 16px 16px}.soon .wrap,.row2{grid-template-columns:minmax(0,1fr)}.hero h1{order:-1}}
+
+.revs{background:#4f5d47;color:#f4efe4}
+.revs h2{color:#f4efe4}
+.rgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:4px 2px 10px;scrollbar-width:none}
+.rgrid::-webkit-scrollbar{display:none}
+.rev{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;margin:0;background:#fbf7ef;color:#3f312a;border-radius:20px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px}
+.rev blockquote{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.rev.open blockquote{display:block}
+.rev blockquote::before{content:"“";display:block;font-size:48px;line-height:.6;color:#b8874e;font-style:normal;margin-bottom:4px}
+.rev figcaption{margin-top:auto;font-size:14px;color:#7d695c}
+.more{align-self:flex-start;border:0;background:none;padding:0;min-height:32px;font:inherit;font-size:14px;color:#8a6428;text-decoration:underline;cursor:pointer}
+.rev.open .more{display:none}
+.rv-top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.rv-top h2{margin:0}
+.rv-nav{display:flex;gap:10px}
+.rv-nav button{width:52px;height:52px;border-radius:50%;border:0;background:#d4a25a;color:#2e231c;font-size:22px;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+.rv-nav button:hover{background:#e0b46e}
+.rv-nav button:disabled{opacity:.35;cursor:default}
+.rv-nav button:focus-visible{outline:3px solid #f4efe4;outline-offset:3px}
+.revs .note{color:#d9dccf}
+.revs .note a{color:#f0cd8f}
+@media(max-width:1000px){.rev{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:640px){.rev{flex-basis:86%}.rv-nav button{width:46px;height:46px}}
+.way2 .w-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.w-ph{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 18px 34px -24px rgba(60,50,30,.55)}
+.w-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.w-txt h2{margin-bottom:14px}
+.w-txt p{margin:0 0 18px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#e4e8dc;color:#3f4a38;font-size:15px}
+.chips svg{width:16px;height:16px;color:#5f6e52;flex:none}
+.w-h3{margin:clamp(36px,5vw,56px) 0 18px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:none}
+.tl li{position:relative;background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.tl .n{width:34px;height:34px;border-radius:50%;background:#6b7a5c;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;margin-bottom:6px}
+.tl b{font-weight:500;font-size:16px}
+.tl span:last-child{color:var(--soft)}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.way2 .w-top{grid-template-columns:minmax(0,1fr)}.w-ph{aspect-ratio:16/10}.tl{grid-template-columns:minmax(0,1fr);gap:10px}.tl li{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:14px 16px}.tl .n{width:28px;height:28px;font-size:17px;margin:0}.tl b{flex:1}.tl span:last-child{flex-basis:100%;padding-left:38px}}
+.rv-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:26px}
+.rv-foot .note{margin:0;max-width:52ch;font-size:14px}
+.rv-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:#fbf7ef;color:#3f4a38;text-decoration:none;font-size:16px;font-weight:400;border:1px solid #d4a25a;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:background .2s,transform .2s}
+.rv-btn svg{width:20px;height:20px;color:#b8874e}
+.rv-btn:hover{background:#fff;transform:translateY(-1px)}
+.rv-btn:focus-visible{outline:3px solid #f0cd8f;outline-offset:3px}
+@media(max-width:600px){.rv-btn{width:100%;justify-content:center}}
+.bk{margin-top:auto;display:flex;flex-direction:column;gap:10px;width:100%}
+.bk span{font-size:14px;color:var(--soft)}
+.bk-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bk-b .btn{min-height:46px;padding:0 18px;font-size:15px}
+.offer .ghost{border-color:#c99a55}
+.room{background:#e4e8dc!important}
+.room .wrap{align-items:center!important}
+.room figure,.room .r1,.room .r2{aspect-ratio:4/5!important;border-radius:16px!important;background:#fffdf8;padding:10px;box-shadow:0 18px 34px -22px rgba(60,50,30,.55);outline:1px solid #cdb27e;outline-offset:-5px;overflow:hidden}
+.room figure img{border-radius:9px;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.room figure,.room .r1,.room .r2{padding:6px;outline-offset:-3px;border-radius:12px!important}.room figure img{border-radius:7px}}
+
+.room h2{color:#3f4a38}
+.steps li::before{color:#6b7a5c!important}
+.incl li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#6b7a5c;margin-right:12px;vertical-align:middle}
+.eye{color:#5f6e52!important}
+.mbtn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.mbtn svg{width:18px;height:18px}
+.mcta{display:none}
+@media(max-width:860px){
+.mbtn{display:inline-flex;padding:0 12px}
+@media(max-width:430px){.mbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.mbtn{width:44px;justify-content:center;padding:0}}
+nav .wrap{padding:10px 16px;gap:6px;flex-wrap:nowrap}
+nav.open .wrap{flex-wrap:wrap}
+.lang a,.lang b{padding:4px 6px}
+.brand{font-size:18px;white-space:nowrap}
+.brand img{width:32px}
+.links{display:none;order:9;width:100%;flex-direction:column;gap:0;padding:6px 0 10px}
+nav.open .links{display:flex}
+.links a{padding:14px 2px;border-top:1px solid var(--line);font-size:17px;color:var(--ink)}
+.mcta{display:flex;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:6;justify-content:center;box-shadow:0 10px 30px -10px rgba(60,40,20,.45)}
+footer{padding-bottom:96px}
+}
+@media(max-width:600px){
+.hero .slogan{font-size:40px}
+.band{padding-block:44px}
+.hero{padding-top:28px}
+.hero .wrap{display:flex;flex-direction:column;align-items:stretch}
+.hero .portrait{width:200px;max-width:200px;margin:22px auto 10px}
+.hero h1{font-size:40px}
+.hero .lead{font-size:19px;margin-top:16px}
+.acts .btn{flex:1 1 100%;justify-content:center}
+.room .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.room .txt{order:-1;grid-column:1/-1;margin-bottom:8px}
+.room figure,.room .r1,.room .r2{aspect-ratio:3/4;border-radius:120px 120px 14px 14px}
+.offer{padding:24px 20px}
+.price{font-size:34px;margin-top:10px}
+.sec-head{margin-bottom:26px}
+.soft{max-width:100%!important}
+.cphoto{width:110px;height:110px}
+}
+@media(prefers-reduced-motion:no-preference){.portrait img{animation:rise 1.2s ease-out both}@keyframes rise{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}}
+
+/* VOICE soft, feminine, luminous
+   IDEA late-afternoon light in the room, the gold circle of the logo
+   PICTURE round portrait inside a thin gold ring (the logo's circle), honey band with the room
+   COLOUR ivory ground, honey #f1dfbd fields, logo gold #c99a55, warm brown ink
+   TYPE Cormorant Garamond + Jost
+   LAYOUT hero split with large ringed portrait; phone stacks title, portrait, actions */
+:root{--bg:#fdf8f0;--ink:#3f312a;--soft:#7d695c;--oat:#f6ead3;--deep:#f1dfbd;--deepink:#3f312a;--red:#9c6f31;--gold:#cfa05c;--line:#e8d5b4}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300}
+h1,h2,h3,.brand,.price,.about blockquote{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:0}
+h1{font-size:clamp(46px,6.2vw,80px);line-height:1.02}
+h2{font-size:clamp(36px,4.2vw,56px)}
+h3{font-size:30px}
+.btn{color:#2e231c;font-weight:400;letter-spacing:.01em}
+.ghost{color:inherit}
+.portrait{border-radius:50%;aspect-ratio:1;outline:2px solid var(--gold);outline-offset:14px;margin:18px}
+.portrait img{object-position:50% 22%}
+.room{background:linear-gradient(160deg,var(--deep),var(--oat))}
+.room p,.room address{color:var(--soft)}
+.room figure{border-radius:999px 999px 18px 18px}
+.offer{background:transparent;border:1px solid var(--line);border-radius:22px;text-align:center;align-items:center}
+.offer .btn{align-self:center}
+.offer p{text-align:center}
+.steps li::before{font-family:"Cormorant Garamond",Georgia,serif;font-size:42px}
+.about{background:var(--oat)}
+.contact{background:linear-gradient(200deg,var(--deep),var(--oat))}
+.contact p,.contact address{color:var(--soft)}
+label{color:var(--ink)}
+input,select,textarea{background:#fffdf8;border-color:var(--line);color:var(--ink)}
+.ok{background:var(--bg)}
+.eye{color:var(--red);font-size:16px}
+.hero .slogan{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(46px,6.2vw,80px);line-height:1.02}
+.hero h1.eye{font-family:Jost,system-ui,sans-serif;font-style:normal;font-weight:400;font-size:16px;line-height:1.4;letter-spacing:0;margin:0 0 16px}
+@media(max-width:600px){.hero .slogan{font-size:40px}}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:40px;height:auto}
+.logo img{mix-blend-mode:normal}
+footer{padding-bottom:28px}
+
+.sub-hero{padding-bottom:24px}
+.sub-hero h1{font-size:clamp(40px,5vw,64px);max-width:18ch}
+.sub-hero p{color:var(--soft);font-size:19px;margin-top:20px;max-width:60ch}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.post{border:1px solid var(--line);border-radius:22px;padding:30px 28px;background:#fffdf9}
+.post .tag{font-size:14px;color:var(--red);margin-bottom:10px}
+.post .soon{display:inline-block;margin-top:14px;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.prod{display:flex;flex-direction:column;gap:14px}
+.cover{aspect-ratio:5/4;border-radius:8px;padding:26px 22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 40px -24px rgba(90,60,20,.45)}
+.cover .ct{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:32px;line-height:1.05}
+.cover img{width:34px;margin-bottom:auto}
+.legal{max-width:760px}
+.rform{display:grid;gap:18px}
+.rform label{color:var(--ink);font-size:16px}
+.chk{display:flex!important;gap:12px;align-items:flex-start;font-size:15px!important}
+.mcta[hidden]{display:none!important}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#b8874e}
+.legal h2{font-size:28px;margin:34px 0 10px}
+.imp{font-size:13px}
+footer a{color:var(--soft)}
+@media(max-width:860px){.posts,.prods{grid-template-columns:minmax(0,1fr)}}
+</style></head><body class="v2">
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="../img/mark.png" alt="" width="40" height="39">Tamara Obrenović</a>
+<div class="links" id="mlinks"><a href="index.html#consultations">Konsultacije</a><a href="index.html#approach">Način rada</a><a href="index.html#about">O meni</a><a href="blog.html">Blog</a><a href="materijali.html">Materijali</a><a href="index.html#contact">Kontakt</a></div><div class="lang"><a href="../privacy.html" hreflang="en">EN</a><b>SR</b><a href="../cs/ochrana-udaju.html" hreflang="cs">CS</a></div><button class="mbtn" type="button" aria-expanded="false" aria-controls="mlinks" id="mbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Meni</span></button></div></nav>
+<a class="btn mcta" href="index.html#consultations">Zakažite konsultaciju</a>
+<header class="band sub-hero"><div class="wrap"><h1>Zaštita ličnih podataka</h1></div></header><section class="band" style="padding-top:0"><div class="wrap legal"><h2>Ko je odgovoran za vaše podatke</h2><p>Tamara Obrenović, IČO 19142064, sa sedištem Schnirchova 25, 170 00 Praha 7, fizičko lice upisano u češki živnostenský rejstřík, rukovalac je ličnih podataka koje ostavite preko ovog sajta.</p><h2>Koje podatke prikupljam</h2><p>Kada pošaljete poruku ili zakažete konsultaciju, dobijam vaše ime, mejl adresu, vrstu konsultacije i sadržaj poruke. Molim vas da u formular ne upisujete osetljive zdravstvene podatke; o svemu možemo razgovarati uživo.</p><h2>Zašto i na kom osnovu</h2><p>Vaše podatke koristim samo da vam odgovorim, dogovorim i održim konsultaciju i izdam račun. Pravni osnov su radnje na vaš zahtev pre sklapanja dogovora, izvršenje dogovora i zakonske obaveze u računovodstvu.</p><h2>Ko ih još obrađuje</h2><p>Termini se vode u Google kalendaru (Google Workspace), a online plaćanje ide preko Stripe-a. Ovi servisi obrađuju podatke u moje ime, prema svojim pravilima zaštite podataka. Vaše podatke ne prodajem niti ih delim u marketinške svrhe.</p><h2>Koliko dugo ih čuvam</h2><p>Poruke koje ne dovedu do konsultacije brišem u roku od 6 meseci. Podatke potrebne za račune čuvam onoliko koliko propisuje češki zakon.</p><h2>Kolačići</h2><p>Ovaj sajt ne koristi kolačiće za praćenje ni oglašavanje.</p><h2>Vaša prava</h2><p>Imate pravo na uvid u svoje podatke, njihovu ispravku ili brisanje, ograničenje obrade, prigovor i prenosivost podataka. Možete se obratiti i češkom Uredu za zaštitu ličnih podataka (ÚOOÚ, uoou.gov.cz).</p></div></section>
+<footer><div class="logo"><img src="../img/logo.png" alt="Logo Tamara Obrenović: Understand yourself, grow together" width="240" height="248"></div><div class="wrap">
+<span>© 2026 Tamara Obrenović · Senovážné náměstí 23, Praha 1</span><span>Konsultacije nisu zdravstvena usluga i ne zamenjuju lekarsku ni psihijatrijsku pomoć.</span>
+<a href="https://www.instagram.com/savetovaliste.tamaraobrenovic/" rel="noopener">Instagram savetovališta</a>
+<a href="privatnost.html">Zaštita podataka</a>
+<a href="../recenzija/index.html">Ovde možete ostaviti vaš utisak</a>
+<span class="imp">Tamara Obrenović · IČO 19142064 · Sedište: Schnirchova 25, 170 00 Praha 7 · Upisana u češki živnostenský rejstřík</span></div></footer>
+<script>{const n=document.querySelector('nav'),m=document.getElementById('mbtn');m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)})}</script>
+</body></html>
